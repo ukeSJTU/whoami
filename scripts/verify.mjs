@@ -25,7 +25,7 @@ async function get(path) {
 }
 
 const health = await (await get("/healthz")).json();
-check(health.status === "ok" && typeof health.service === "string" && health.service, "Invalid health response");
+check(health.status === "ok" && health.service === "whoami", "Expected a healthy Whoami deployment");
 
 const info = await (await get("/api/v1/request")).json();
 check(
