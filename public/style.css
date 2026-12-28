@@ -46,7 +46,6 @@ footer {
 .site-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   height: 72px;
   border-bottom: 1px solid var(--border);
   font-size: 14px;
@@ -66,10 +65,6 @@ footer {
   border-right: 7px solid transparent;
   border-bottom: 12px solid var(--foreground);
   border-left: 7px solid transparent;
-}
-
-.header-meta {
-  color: var(--muted);
 }
 
 main {
@@ -358,10 +353,6 @@ footer a:hover {
 }
 
 @media (max-width: 460px) {
-  .header-meta {
-    display: none;
-  }
-
   .metric-grid {
     grid-template-columns: 1fr;
   }
