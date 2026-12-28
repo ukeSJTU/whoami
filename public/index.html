@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="A private-by-design view of the connection Cloudflare sees." />
+    <title>Whoami · Network diagnostics</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Whoami home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Whoami</span>
+      </a>
+      <span class="header-meta">Cloudflare edge</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Network diagnostics</p>
+        <h1 id="page-title">Your connection,<br />at a glance.</h1>
+        <p class="hero-copy">
+          A lightweight view of the network path Cloudflare sees. The result is computed for this request and is not
+          persisted by this service.
+        </p>
+      </section>
+
+      <section class="connection-card" aria-labelledby="connection-title" aria-busy="true" id="connection-card">
+        <div class="card-heading">
+          <div>
+            <p class="label" id="connection-title">Public IP address</p>
+            <p class="ip-address loading-line" id="ip-address" aria-live="polite">Checking connection…</p>
+          </div>
+          <span class="status-chip" id="ip-version">Connecting</span>
+        </div>
+
+        <dl class="metric-grid">
+          <div class="metric">
+            <dt>Network</dt>
+            <dd id="network">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Location</dt>
+            <dd id="location">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Cloudflare colo</dt>
+            <dd id="colo">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Protocol</dt>
+            <dd id="protocol">—</dd>
+          </div>
+          <div class="metric">
+            <dt>API round trip</dt>
+            <dd id="round-trip">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Observed</dt>
+            <dd id="observed-at">—</dd>
+          </div>
+        </dl>
+
+        <div class="card-actions">
+          <button class="primary-button" id="copy-ip" type="button" disabled>Copy IP</button>
+          <button class="secondary-button" id="copy-json" type="button" disabled>Copy JSON</button>
+          <span class="action-feedback" id="action-feedback" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="terminal-card" aria-labelledby="terminal-title">
+        <div class="terminal-heading">
+          <p class="label" id="terminal-title">From your terminal</p>
+          <span>Plain text</span>
+        </div>
+        <code id="ip-command">GET /api/v1/ip</code>
+      </section>
+
+      <p class="privacy-note">
+        Approximate location comes from IP routing data, not GPS. This page uses no cookies, third-party analytics, or
+        external lookup APIs.
+      </p>
+    </main>
+
+    <footer>
+      <span>Whoami · MIT License</span>
+      <a href="https://github.com/ukeSJTU/whoami" rel="noreferrer">Source on GitHub</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.cloudflare/
+worker-configuration.d.ts
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.dev.vars*
+.env*
+.npmrc
+wrangler.local.*
+.DS_Store
