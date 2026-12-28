@@ -9,9 +9,3 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   X-Robots-Tag: noindex, nofollow
-
-/app.js
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/style.css
-  Cache-Control: public, max-age=3600, must-revalidate

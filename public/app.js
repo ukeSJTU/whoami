@@ -14,7 +14,10 @@ const elements = {
   roundTrip: document.querySelector("#round-trip"),
 };
 
-elements.ipCommand.textContent = `curl ${window.location.origin}/api/v1/ip`;
+// Cached pages from earlier releases may not have the command element.
+if (elements.ipCommand) {
+  elements.ipCommand.textContent = `curl ${window.location.origin}/api/v1/ip`;
+}
 
 let currentPayload = null;
 
